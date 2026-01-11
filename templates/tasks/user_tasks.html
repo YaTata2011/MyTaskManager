@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h2 class="mb-4">Мої завдання</h2>
+
+    {% if tasks %}
+        <div class="row">
+        {% for task in tasks %}
+            <div class="col-md-6 mb-3">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+
+                        <h5 class="card-title">
+                            <a href="{% url 'tasks:task-detail' task.pk %}">
+                                {{ task.title }}
+                            </a>
+                        </h5>
+
+                        <p class="card-text">
+                            <span class="badge 
+                                {% if task.status == 'done' %}badge-success
+                                {% elif task.status == 'in_progress' %}badge-warning
+                                {% else %}badge-secondary
+                                {% endif %}
+                            ">
+                                {{ task.status }}
+                            </span>
+
+                            <span class="badge 
+                                {% if task.priority == 'high' %}badge-danger
+                                {% elif task.priority == 'medium' %}badge-primary
+                                {% else %}badge-info
+                                {% endif %}
+                            ">
+                                {{ task.priority }}
+                            </span>
+                        </p>
+
+                        <form action="{% url 'tasks:task-complete' task.pk %}" method="post">
+                            {% csrf_token %}
+                            <button class="btn btn-success btn-sm">
+                                Помітити як виконано
+                            </button>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+        </div>
+
+    {% else %}
+        <p class="alert alert-info">У вас ще немає завдань.</p>
+    {% endif %}
+
+</div>
+{% endblock %}
